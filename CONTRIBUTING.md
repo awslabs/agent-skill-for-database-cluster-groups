@@ -57,3 +57,20 @@ If you discover a potential security issue in this project we ask that you notif
 ## Licensing
 
 See the [LICENSE](LICENSE) file for our project's licensing. We will ask you to confirm the licensing of your contribution.
+
+## Rules for this skill
+
+- **AWS documentation is the source of truth.** Every behavior, limit and impact the skill states comes from the AWS
+  documentation for database cluster groups for Aurora. When the skill and the documentation disagree, change the skill to
+  match the documentation.
+- **Keep the skill customer-safe.** State no Regions, pricing or performance figures. Quote an engine version only
+  as the documentation gives it, with the link.
+- **Keep the safety tiers intact.** Every changing operation stays in its tier in
+  `skills/aurora-mysql-db-cluster-groups/references/safety-tiers.md`, with its impact and, for Tier 3, its exact
+  refusal text. The tier rules stay in the "Safety guardrails" section of `SKILL.md`. A changing call is never a
+  check: do not add guidance that calls a changing operation to probe it. A new operation gets a tier before the skill
+  mentions it.
+- **Keep the skill name consistent.** The folder name, the `name` in `SKILL.md` and the install commands in
+  `README.md` use the same name.
+- **Run the evals.** Run the cases in `evals/cases.jsonl` before and after a change, grade the runs with the rubric and
+  with `evals/deterministic_checks.py` (see `evals/README.md`), and report the results.
